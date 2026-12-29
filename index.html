@@ -1,0 +1,1009 @@
+
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pesona Aceh - Wisata Alam & Budaya</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        oceanDeep: '#9D174D',
+        tealTropical: '#EC4899',
+        sandWarm: '#FCE7F3',
+        goldAceh: '#FF1493',
+        mintSoft: '#F9A8D4'
+      }
+    }
+  }
+}
+</script>
+
+<style>
+html { scroll-behavior: smooth; }
+
+.wisata-card {
+  transition: .3s;
+}
+
+.wisata-card:hover {
+  transform: translateY(-5px);
+}
+
+.wisata-card img,
+.galeri-img {
+  transition: .4s;
+}
+
+.wisata-card:hover img,
+.galeri-img:hover {
+  transform: scale(1.04);
+}
+
+.modal-content {
+  animation: muncul .3s ease;
+}
+
+@keyframes muncul {
+  from {opacity:0;transform:translateY(20px);}
+  to {opacity:1;transform:translateY(0);}
+}
+</style>
+</head>
+
+<body class="bg-gradient-to-br from-sandWarm via-mintSoft to-amber-50 text-slate-800 min-h-screen flex flex-col">
+
+<!-- NAVBAR -->
+<header class="bg-oceanDeep text-white sticky top-0 z-40 shadow-lg">
+<div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+
+<a href="#" class="flex items-center gap-2">
+<span class="text-3xl">🌴</span>
+<div>
+<h1 class="text-xl font-bold text-amber-300">Al Natasya Salsabila</h1>
+<p class="text-xs text-pink-200">Serambi Mekkah • Surga Wisata</p>
+</div>
+</a>
+
+<nav class="hidden md:flex gap-6 text-sm font-medium">
+<a href="#destinasi" class="hover:text-amber-300">Destinasi</a>
+<a href="#galeri" class="hover:text-amber-300">Galeri Foto</a>
+<a href="#kontak" class="hover:text-amber-300">Kontak</a>
+</nav>
+
+</div>
+</header>
+
+<!-- HERO -->
+<section class="max-w-6xl mx-auto px-4 py-16 grid md:grid-cols-2 gap-10 items-center">
+
+<div>
+<span class="bg-pink-100 text-oceanDeep px-3 py-2 rounded-full text-xs font-bold">
+🌊 Jelajahi Keindahan Tanah Rencong
+</span>
+
+<h2 class="text-4xl md:text-5xl font-extrabold text-oceanDeep mt-5 mb-4">
+Temukan Pesona Alam & Budaya
+<span class="text-goldAceh">Wisata Aceh</span>
+</h2>
+
+<p class="text-slate-600 mb-6 leading-relaxed">
+Ayo ke Aceh, temukan alam yang asri dan budaya yang ramah
+Liburan ke Aceh, pulang bawa cerita
+Mulai perjalananmu,temukan pesona Aceh yang sesungguhnya.
+</p>
+
+<div class="flex flex-wrap gap-3">
+<a href="#destinasi" class="bg-oceanDeep text-white px-6 py-3 rounded-xl font-bold">
+Lihat Destinasi
+</a>
+
+<a href="https://wa.me/6281376895833?text=Assalamu%27alaikum%20Pesona%20Aceh"
+target="_blank" rel="noopener noreferrer"
+class="bg-amber-400 text-slate-900 px-6 py-3 rounded-xl font-bold">
+Tanya Tiket via WA
+</a>
+</div>
+</div>
+
+<div class="relative">
+<img src="images/danau laut tawar.jpeg" alt="Wisata Aceh"
+class="rounded-3xl shadow-2xl w-full h-80 object-cover border-4 border-white">
+
+<div class="absolute -bottom-4 -left-4 bg-white px-5 py-3 rounded-2xl shadow-lg">
+<p class="text-xs text-slate-500">Destinasi Populer</p>
+<p class="text-sm font-bold text-oceanDeep">Aceh • Indonesia</p>
+</div>
+</div>
+
+</section>
+
+<!-- DESTINASI -->
+<section id="destinasi" class="max-w-6xl mx-auto px-4 py-12 w-full">
+
+<div class="text-center mb-8">
+<h3 class="text-3xl font-bold text-oceanDeep">Destinasi Wisata Pilihan</h3>
+<p class="text-sm text-slate-600 mt-2">Jelajahi keindahan destinasi wisata Indonesia.</p>
+</div>
+
+<!-- FILTER -->
+<div class="flex flex-wrap justify-center gap-2 mb-8">
+
+<button onclick="filterWisata('all',this)"
+class="filter-btn bg-oceanDeep text-white px-4 py-2 rounded-full text-sm">
+Semua
+</button>
+
+<button onclick="filterWisata('pantai',this)"
+class="filter-btn bg-white text-oceanDeep px-4 py-2 rounded-full text-sm">
+🏝️ Pantai & Laut
+</button>
+
+<button onclick="filterWisata('religi',this)"
+class="filter-btn bg-white text-oceanDeep px-4 py-2 rounded-full text-sm">
+🕌 Religi & Sejarah
+</button>
+
+<button onclick="filterWisata('alam',this)"
+class="filter-btn bg-white text-oceanDeep px-4 py-2 rounded-full text-sm">
+⛰️ Pegunungan
+</button>
+
+</div>
+
+<!-- GRID WISATA -->
+<div id="wisata-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+<!-- DANAU LAUT TAWAR -->
+<article class="wisata-card bg-white rounded-2xl overflow-hidden shadow-md" data-category="alam">
+<img src="images/danau laut tawar.jpeg" alt="Danau Laut Tawar" class="w-full h-48 object-cover">
+
+<div class="p-5">
+<span class="bg-pink-100 text-oceanDeep text-xs px-3 py-1 rounded-full">Pegunungan & Alam</span>
+<h4 class="text-xl font-bold text-oceanDeep mt-3">Danau Laut Tawar</h4>
+<p class="text-xs text-slate-500 mt-2">📍 Takengon, Aceh Tengah</p>
+<p class="text-sm text-slate-600 my-3">Danau tenang dan berudara sejuk di dataran tinggi Gayo, dikelilingi perbukitan hijau dan kebun kopi khas Aceh.</p>
+<p class="text-sm font-bold text-pink-600">Rp 10.000 - Rp 25.000 / orang</p>
+
+<button onclick="openDetail(this)"
+data-title="Danau Laut Tawar"
+data-category="Pegunungan & Alam"
+data-location="Takengon, Aceh Tengah"
+data-ticket="Rp 10.000 - Rp 25.000 / orang"
+data-desc="Danau tenang dan berudara sejuk di dataran tinggi Gayo, dikelilingi perbukitan hijau dan kebun kopi khas Aceh."
+data-image="images/danau laut tawar.jpeg"
+class="w-full mt-4 bg-oceanDeep hover:bg-pink-600 text-white py-2 rounded-lg">
+Detail & Tiket
+</button>
+</div>
+</article>
+
+<!-- MASJID -->
+<article class="wisata-card bg-white rounded-2xl overflow-hidden shadow-md" data-category="religi">
+<img src="images/masjid-aceh-darussalam.png" alt="Masjid Raya Baiturrahman" class="w-full h-48 object-cover">
+
+<div class="p-5">
+<span class="bg-pink-100 text-oceanDeep text-xs px-3 py-1 rounded-full">Religi & Sejarah</span>
+<h4 class="text-xl font-bold text-oceanDeep mt-3">Masjid Raya Baiturrahman</h4>
+<p class="text-xs text-slate-500 mt-2">📍 Kota Banda Aceh</p>
+<p class="text-sm text-slate-600 my-3">Ikon bersejarah dengan arsitektur megah dan kubah hitam khas.</p>
+<p class="text-sm font-bold text-pink-600">Gratis</p>
+
+<button onclick="openDetail(this)"
+data-title="Masjid Raya Baiturrahman"
+data-category="Religi & Sejarah"
+data-location="Kota Banda Aceh"
+data-ticket="Gratis (Disarankan berpakaian sopan)"
+data-desc="Ikon bersejarah dan pusat kebanggaan masyarakat Aceh dengan arsitektur megah, kubah hitam khas, serta pelataran berpayung."
+data-image="images/masjid-aceh-darussalam.png"
+class="w-full mt-4 bg-oceanDeep hover:bg-pink-600 text-white py-2 rounded-lg">
+Detail & Tiket
+</button>
+</div>
+</article>
+
+<!-- MUSEUM -->
+<article class="wisata-card bg-white rounded-2xl overflow-hidden shadow-md" data-category="religi">
+<img src="images/sejarah 2.png" alt="museum stunami Aceh" class="w-full h-48 object-cover">
+
+<div class="p-5">
+<span class="bg-pink-100 text-oceanDeep text-xs px-3 py-1 rounded-full">Religi & Sejarah</span>
+<h4 class="text-xl font-bold text-oceanDeep mt-3">Museum stunami Aceh</h4>
+<p class="text-xs text-slate-500 mt-2">📍 Kota Banda Aceh</p>
+<p class="text-sm text-slate-600 my-3">Museum peringatan tsunami 26 Desember 2004, bangunannya melengkung seperti gelombang.</p>
+<p class="text-sm font-bold text-pink-600">Tiket masuk Rp3.000 - Rp20.000</p>
+
+<button onclick="openDetail(this)"
+data-title="museum stunami Aceh"
+data-category="Religi & Sejarah"
+data-location="Kota Banda Aceh"
+data-ticket="Gratis (Disarankan berpakaian sopan)"
+data-desc="Museum peringatan tsunami 26 Desember 2004, bangunannya melengkung seperti gelombang."
+data-image="images/sejarah 2.png"
+class="w-full mt-4 bg-oceanDeep hover:bg-pink-600 text-white py-2 rounded-lg">
+Detail & Tiket
+</button>
+</div>
+</article>
+
+<!-- BENTENG -->
+<article class="wisata-card bg-white rounded-2xl overflow-hidden shadow-md" data-category="religi">
+<img src="images/sejarah 3.png" alt="muse" class="w-full h-48 object-cover">
+
+<div class="p-5">
+<span class="bg-pink-100 text-oceanDeep text-xs px-3 py-1 rounded-full">Religi & Sejarah</span>
+<h4 class="text-xl font-bold text-oceanDeep mt-3">Benteng indrapatra</h4>
+<p class="text-xs text-slate-500 mt-2">📍 Kota Banda Aceh</p>
+<p class="text-sm text-slate-600 my-3">Benteng kuno Kerajaan Aceh di tepi pantai Ladong, untuk pertahanan dari serangan Portugis.</p>
+<p class="text-sm font-bold text-pink-600">Tiket masuk Rp3.000 - Rp20.000</p>
+
+<button onclick="openDetail(this)"
+data-title="Benteng indrapatra"
+data-category="Religi & Sejarah"
+data-location="Kota Banda Aceh"
+data-ticket="Rp5.000 - Rp15.000 (Disarankan berpakaian sopan)"
+data-desc="Benteng kuno Kerajaan Aceh di tepi pantai Ladong, untuk pertahanan dari serangan Portugis."
+data-image="images/sejarah 3.png"
+class="w-full mt-4 bg-oceanDeep hover:bg-pink-600 text-white py-2 rounded-lg">
+Detail & Tiket
+</button>
+</div>
+</article>
+
+<!-- MASJID -->
+<article class="wisata-card bg-white rounded-2xl overflow-hidden shadow-md" data-category="religi">
+<img src="images/sejarah 4.png" alt="muse" class="w-full h-48 object-cover">
+
+<div class="p-5">
+<span class="bg-pink-100 text-oceanDeep text-xs px-3 py-1 rounded-full">Religi & Sejarah</span>
+<h4 class="text-xl font-bold text-oceanDeep mt-3">Masjid agung ruhama takengon</h4>
+<p class="text-xs text-slate-500 mt-2">📍 Aceh tengah</p>
+<p class="text-sm text-slate-600 my-3">Masjid besar di dataran tinggi Gayo, dekat Danau Lut Tawar, udara sejuk dan berkabut.</p>
+<p class="text-sm font-bold text-pink-600">Tiket masuk Gratis</p>
+
+<button onclick="openDetail(this)"
+data-title="Mesjid agung ruhama takengon"
+data-category="Religi & Sejarah"
+data-location="Aceh tengah"
+data-ticket="Gratis (Disarankan berpakaian sopan)"
+data-desc="Masjid besar di dataran tinggi Gayo, dekat Danau Lut Tawar, udara sejuk dan berkabut."
+data-image="images/sejarah 4.png"
+class="w-full mt-4 bg-oceanDeep hover:bg-pink-600 text-white py-2 rounded-lg">
+Detail & Tiket
+</button>
+</div>
+</article>
+
+<!-- MASJID -->
+<article class="wisata-card bg-white rounded-2xl overflow-hidden shadow-md" data-category="religi">
+<img src="images/sejarah 5.png" alt="muse" class="w-full h-48 object-cover">
+
+<div class="p-5">
+<span class="bg-pink-100 text-oceanDeep text-xs px-3 py-1 rounded-full">Religi & Sejarah</span>
+<h4 class="text-xl font-bold text-oceanDeep mt-3">Masjid islamic center lhokseumawe</h4>
+<p class="text-xs text-slate-500 mt-2">📍 Kota lhokseumawe</p>
+<p class="text-sm text-slate-600 my-3">Kubah hijau besar, jadi ikon religi di pesisir timur Aceh.</p>
+<p class="text-sm font-bold text-pink-600">Tiket masuk Gratis</p>
+
+<button onclick="openDetail(this)"
+data-title="Mesjid islamic center lhokseumawe"
+data-category="Religi & Sejarah"
+data-location="Kota lhokseumawe"
+data-ticket="Gratis (Disarankan berpakaian sopan)"
+data-desc="Kubah hijau besar, jadi ikon religi di pesisir timur Aceh."
+data-image="images/sejarah 5.png"
+class="w-full mt-4 bg-oceanDeep hover:bg-pink-600 text-white py-2 rounded-lg">
+Detail & Tiket
+</button>
+</div>
+</article>
+
+<!-- RUMAH -->
+<article class="wisata-card bg-white rounded-2xl overflow-hidden shadow-md" data-category="religi">
+<img src="images/sejarah 6.png" alt="muse" class="w-full h-48 object-cover">
+
+<div class="p-5">
+<span class="bg-pink-100 text-oceanDeep text-xs px-3 py-1 rounded-full">Religi & Sejarah</span>
+<h4 class="text-xl font-bold text-oceanDeep mt-3">Rumah cut nyak dhien</h4>
+<p class="text-xs text-slate-500 mt-2">📍 Kota Banda Aceh</p>
+<p class="text-sm text-slate-600 my-3">Rumah panggung kayu tradisional Aceh, museum perjuangan pahlawan Cut Nyak Dhien melawan Belanda.</p>
+<p class="text-sm font-bold text-pink-600">Tiket masuk Rp3.000 - Rp20.000</p>
+
+<button onclick="openDetail(this)"
+data-title="Rumah cut nyak dhien"
+data-category="Religi & Sejarah"
+data-location="Kota Banda Aceh"
+data-ticket="Gratis (Disarankan berpakaian sopan)"
+data-desc="Rumah panggung kayu tradisional Aceh, museum perjuangan pahlawan Cut Nyak Dhien melawan Belanda."
+data-image="images/sejarah .png"
+class="w-full mt-4 bg-oceanDeep hover:bg-pink-600 text-white py-2 rounded-lg">
+Detail & Tiket
+</button>
+</div>
+</article>
+
+<!-- MAKAM -->
+<article class="wisata-card bg-white rounded-2xl overflow-hidden shadow-md" data-category="religi">
+<img src="images/sejarah 7.png" alt="muse" class="w-full h-48 object-cover">
+
+<div class="p-5">
+<span class="bg-pink-100 text-oceanDeep text-xs px-3 py-1 rounded-full">Religi & Sejarah</span>
+<h4 class="text-xl font-bold text-oceanDeep mt-3">Makam raja linge</h4>
+<p class="text-xs text-slate-500 mt-2">📍 Kota aceh tengah</p>
+<p class="text-sm text-slate-600 my-3">Makam raja Kerajaan Linge, kerajaan tua suku Gayo sebelum Kesultanan Aceh.</p>
+<p class="text-sm font-bold text-pink-600">Tiket masuk Rp3.000 - Rp20.000</p>
+
+<button onclick="openDetail(this)"
+data-title="Mkam raja linge"
+data-category="Religi & Sejarah"
+data-location="Kota aceh tengah"
+data-ticket="Gratis (Disarankan berpakaian sopan)"
+data-desc="Makam raja Kerajaan Linge, kerajaan tua suku Gayo sebelum Kesultanan Aceh."
+data-image="images/sejarah 7.png"
+class="w-full mt-4 bg-oceanDeep hover:bg-pink-600 text-white py-2 rounded-lg">
+Detail & Tiket
+</button>
+</div>
+</article>
+
+<!-- GUA -->
+<article class="wisata-card bg-white rounded-2xl overflow-hidden shadow-md" data-category="religi">
+<img src="images/sejarah 8.png" alt="muse" class="w-full h-48 object-cover">
+
+<div class="p-5">
+<span class="bg-pink-100 text-oceanDeep text-xs px-3 py-1 rounded-full">Religi & Sejarah</span>
+<h4 class="text-xl font-bold text-oceanDeep mt-3">Gua putri pukes</h4>
+<p class="text-xs text-slate-500 mt-2">📍 Kota aceh tengah</p>
+<p class="text-sm text-slate-600 my-3">Gua di tepi Danau Lut Tawar, menurut legenda tempat tinggal Putri Pukes yang berubah jadi batu.</p>
+<p class="text-sm font-bold text-pink-600">Tiket masuk Rp3.000 - Rp20.000</p>
+
+<button onclick="openDetail(this)"
+data-title="Gua putri pukes"
+data-category="Religi & Sejarah"
+data-location="Kota aceh tengah"
+data-ticket="Rp5.000 (Disarankan berpakaian sopan)"
+data-desc="Gua di tepi Danau Lut Tawar, menurut legenda tempat tinggal Putri Pukes yang berubah jadi batu."
+data-image="images/sejarah 7.png"
+class="w-full mt-4 bg-oceanDeep hover:bg-pink-600 text-white py-2 rounded-lg">
+Detail & Tiket
+</button>
+</div>
+</article>
+
+
+
+<!-- AIR TERJUN -->
+<article class="wisata-card bg-white rounded-2xl overflow-hidden shadow-md" data-category="alam">
+<img src="images/ai terjun 7 tingkat.jpg" alt="Air Terjun 7 Tingkat" class="w-full h-48 object-cover">
+
+<div class="p-5">
+<span class="bg-pink-100 text-oceanDeep text-xs px-3 py-1 rounded-full">Pegunungan & Alam</span>
+<h4 class="text-xl font-bold text-oceanDeep mt-3">Air Terjun 7 Tingkat</h4>
+<p class="text-xs text-slate-500 mt-2">📍 Aceh Selatan</p>
+<p class="text-sm text-slate-600 my-3">Rangkaian air terjun bertingkat dengan air jernih dan dingin di tengah hutan asri.</p>
+<p class="text-sm font-bold text-pink-600">Rp 10.000 - Rp 20.000 / orang</p>
+
+<button onclick="openDetail(this)"
+data-title="Air Terjun 7 Tingkat"
+data-category="Pegunungan & Alam"
+data-location="Aceh Selatan"
+data-ticket="Rp 10.000 - Rp 20.000 / orang"
+data-desc="Rangkaian air terjun bertingkat dengan air jernih dan dingin di tengah suasana hutan yang asri."
+data-image="images/ai terjun 7 tingkat.jpg"
+class="w-full mt-4 bg-oceanDeep hover:bg-pink-600 text-white py-2 rounded-lg">
+Detail & Tiket
+</button>
+</div>
+</article>
+
+<!-- PENGGUNUNGAN -->
+<article class="wisata-card bg-white rounded-2xl overflow-hidden shadow-md" data-category="alam">
+<img src="images/penggunungan kilo 6.jpg" alt="Air Terjun 7 Tingkat" class="w-full h-48 object-cover">
+
+<div class="p-5">
+<span class="bg-pink-100 text-oceanDeep text-xs px-3 py-1 rounded-full">Pegunungan & Alam</span>
+<h4 class="text-xl font-bold text-oceanDeep mt-3">Wisata kilo 6 geumpang</h4>
+<p class="text-xs text-slate-500 mt-2">📍 Aceh Pidie</p>
+<p class="text-sm text-slate-600 my-3">Kilonam adalah wisata perbukitan di Geumpang, Kabupaten Pidie, yang dijuluki ,negeri di atas awan Dari atas, awan terlihat seperti lautan putih di antara bukit hijau, terutama saat matahari terbit.</p>
+<p class="text-sm font-bold text-pink-600">Rp 10.000 - Rp 20.000 / orang</p>
+
+<button onclick="openDetail(this)"
+data-title="Wisata kilo 6 geumpang"
+data-category="Pegunungan & Alam"
+data-location="Aceh Pidie"
+data-ticket="hari biasanya Gratis (Hari raya) Rp20.000 / orang"
+data-desc="Kilonam adalah wisata perbukitan di Geumpang, Kabupaten Pidie, yang dijuluki ,negeri di atas awan Dari atas, awan terlihat seperti lautan putih di antara bukit hijau, terutama saat matahari terbit."
+data-image="images/penggunungan kilo 6.jpg"
+class="w-full mt-4 bg-oceanDeep hover:bg-pink-600 text-white py-2 rounded-lg">
+Detail & Tiket
+</button>
+</div>
+</article>
+
+<!-- PENGGUNUNGAN -->
+<article class="wisata-card bg-white rounded-2xl overflow-hidden shadow-md" data-category="alam">
+<img src="images/penggunungan 2.png" alt="Air Terjun 7 Tingkat" class="w-full h-48 object-cover">
+
+<div class="p-5">
+<span class="bg-pink-100 text-oceanDeep text-xs px-3 py-1 rounded-full">Pegunungan & Alam</span>
+<h4 class="text-xl font-bold text-oceanDeep mt-3">Penggunungan seulawah agam</h4>
+<p class="text-xs text-slate-500 mt-2">📍 Aceh Besar</p>
+<p class="text-sm text-slate-600 my-3">Gunung berapi tertinggi di Aceh Besar, kelihatan gagah dari sawah di bawahnya.</p>
+<p class="text-sm font-bold text-pink-600">Rp 400.000 - Rp 500.000 / kelompok</p>
+
+<button onclick="openDetail(this)"
+data-title="Penggunungan seulawah agam"
+data-category="Pegunungan & Alam"
+data-location="Aceh Besar"
+data-ticket="Rp400.000 - Rp500.000 /kelompok"
+data-desc="Gunung berapi tertinggi di Aceh Besar, kelihatan gagah dari sawah di bawahnya."
+data-image="images/penggunungan 2.png"
+class="w-full mt-4 bg-oceanDeep hover:bg-pink-600 text-white py-2 rounded-lg">
+Detail & Tiket
+</button>
+</div>
+</article>
+
+<!-- PENGGUNUNGAN -->
+<article class="wisata-card bg-white rounded-2xl overflow-hidden shadow-md" data-category="alam">
+<img src="images/penggunungan 3.png" alt="Air Terjun 7 Tingkat" class="w-full h-48 object-cover">
+
+<div class="p-5">
+<span class="bg-pink-100 text-oceanDeep text-xs px-3 py-1 rounded-full">Pegunungan & Alam</span>
+<h4 class="text-xl font-bold text-oceanDeep mt-3">Penggunungan jantho</h4>
+<p class="text-xs text-slate-500 mt-2">📍 Aceh Besar</p>
+<p class="text-sm text-slate-600 my-3">Dari puncaknya kelihatan lembah hijau, kota Jantho, dan Gunung Seulawah di kejauhan.</p>
+<p class="text-sm font-bold text-pink-600">Rp 5.000 - Rp 10.000 </p>
+
+<button onclick="openDetail(this)"
+data-title="Penggunungan jantho"
+data-category="Pegunungan & Alam"
+data-location="Aceh Besar"
+data-ticket="Rp5.000 - Rp10.000 "
+data-desc="Dari puncaknya kelihatan lembah hijau, kota Jantho, dan Gunung Seulawah di kejauhan."
+data-image="images/penggunungan 3.png"
+class="w-full mt-4 bg-oceanDeep hover:bg-pink-600 text-white py-2 rounded-lg">
+Detail & Tiket
+</button>
+</div>
+</article>
+
+<!-- PENGGUNUNGAN 5 -->
+<article class="wisata-card bg-white rounded-2xl overflow-hidden shadow-md" data-category="alam">
+<img src="images/penggunungan 4.png" alt="Air Terjun 7 Tingkat" class="w-full h-48 object-cover">
+
+<div class="p-5">
+<span class="bg-pink-100 text-oceanDeep text-xs px-3 py-1 rounded-full">Pegunungan & Alam</span>
+<h4 class="text-xl font-bold text-oceanDeep mt-3">Penggunungan abong-abong</h4>
+<p class="text-xs text-slate-500 mt-2">📍 Aceh Tengah</p>
+<p class="text-sm text-slate-600 my-3">Gunung Abong-Abong adalah gunung 2.985 mdpl di perbatasan Aceh Tengah, Gayo Lues, dan Nagan Raya, dengan hutan lebat berkabut dan tugu Belanda P.127 di puncaknya.</p>
+<p class="text-sm font-bold text-pink-600">Gratis</p>
+
+<button onclick="openDetail(this)"
+data-title="Penggunungan abong-abong"
+data-category="Pegunungan & Alam"
+data-location="Aceh Tengah"
+data-ticket="Gratis"
+data-desc="Gunung Abong-Abong adalah gunung 2.985 mdpl di perbatasan Aceh Tengah, Gayo Lues, dan Nagan Raya, dengan hutan lebat berkabut dan tugu Belanda P.127 di puncaknya."
+data-image="images/penggunungan 4.png"
+class="w-full mt-4 bg-oceanDeep hover:bg-pink-600 text-white py-2 rounded-lg">
+Detail & Tiket
+</button>
+</div>
+</article>
+
+<!-- PENGGUNUNGAN 6 -->
+<article class="wisata-card bg-white rounded-2xl overflow-hidden shadow-md" data-category="alam">
+<img src="images/penggunungan 5.png" alt="Air Terjun 7 Tingkat" class="w-full h-48 object-cover">
+
+<div class="p-5">
+<span class="bg-pink-100 text-oceanDeep text-xs px-3 py-1 rounded-full">Pegunungan & Alam</span>
+<h4 class="text-xl font-bold text-oceanDeep mt-3">Penggunungan peut sagoe</h4>
+<p class="text-xs text-slate-500 mt-2">📍 Aceh Pidie</p>
+<p class="text-sm text-slate-600 my-3">Gunung berapi 2.801 mdpl di Geumpang, Pidie, puncaknya memiliki kawah dan danau kawah.</p>
+<p class="text-sm font-bold text-pink-600">Gratis</p>
+
+<button onclick="openDetail(this)"
+data-title="Penggunungan peut sagoe"
+data-category="Pegunungan & Alam"
+data-location="Aceh Pidie"
+data-ticket="Gratis"
+data-desc="Gunung berapi 2.801 mdpl di Geumpang, Pidie, puncaknya memiliki kawah dan danau kawah."
+data-image="images/penggunungan 4.png"
+class="w-full mt-4 bg-oceanDeep hover:bg-pink-600 text-white py-2 rounded-lg">
+Detail & Tiket
+</button>
+</div>
+</article>
+
+
+<!-- PANTAI 1 -->
+<article class="wisata-card bg-white rounded-2xl overflow-hidden shadow-md" data-category="pantai">
+<img src="images/pantai 1.avif" alt="Pantai Aceh I" class="w-full h-48 object-cover">
+
+<div class="p-5">
+<span class="bg-pink-100 text-oceanDeep text-xs px-3 py-1 rounded-full">Pantai & Laut</span>
+<h4 class="text-xl font-bold text-oceanDeep mt-3">Pantai sumur 3 </h4>
+<p class="text-xs text-slate-500 mt-2">📍 Pesisir Aceh</p>
+<p class="text-sm text-slate-600 my-3">Garis pantai berpasir dengan angin laut yang menyegarkan dan panorama senja.</p>
+<p class="text-sm font-bold text-pink-600">Rp 10.000 - Rp 15.000 / kendaraan</p>
+
+<button onclick="openDetail(this)"
+data-title="Pantai sumur 3"
+data-category="Pantai & Laut"
+data-location="Pesisir Aceh"
+data-ticket="Rp 10.000 - Rp 15.000 / kendaraan"
+data-desc="Garis pantai berpasir dengan angin laut yang menyegarkan, cocok untuk bersantai sore dan menikmati panorama senja."
+data-image="images/pantai 1.avif"
+class="w-full mt-4 bg-oceanDeep hover:bg-pink-600 text-white py-2 rounded-lg">
+Detail & Tiket
+</button>
+</div>
+</article>
+
+<!-- PANTAI 2 -->
+<article class="wisata-card bg-white rounded-2xl overflow-hidden shadow-md" data-category="pantai">
+<img src="images/pantai 2.avif" alt="Pantai Aceh II" class="w-full h-48 object-cover">
+
+<div class="p-5">
+<span class="bg-pink-100 text-oceanDeep text-xs px-3 py-1 rounded-full">Pantai & Laut</span>
+<h4 class="text-xl font-bold text-oceanDeep mt-3">Pantai lampuuk</h4>
+<p class="text-xs text-slate-500 mt-2">📍 Pesisir Aceh</p>
+<p class="text-sm text-slate-600 my-3">Wisata bahari dengan pemandangan ombak biru dan suasana pesisir yang ramah keluarga.</p>
+<p class="text-sm font-bold text-pink-600">Rp 10.000 - Rp 15.000 / kendaraan</p>
+
+<button onclick="openDetail(this)"
+data-title="Pantai lampuuk"
+data-category="Pantai & Laut"
+data-location="Pesisir Aceh"
+data-ticket="Rp 10.000 - Rp 15.000 / kendaraan"
+data-desc="Spot wisata bahari yang menenangkan dengan pemandangan ombak biru dan suasana pesisir yang ramah keluarga."
+data-image="images/pantai 2.avif"
+class="w-full mt-4 bg-oceanDeep hover:bg-pink-600 text-white py-2 rounded-lg">
+Detail & Tiket
+</button>
+</div>
+</article>
+
+<!-- PANTAI 3 -->
+<article class="wisata-card bg-white rounded-2xl overflow-hidden shadow-md" data-category="pantai">
+<img src="images/pantai 3.jpg" alt="Pantai Aceh III" class="w-full h-48 object-cover">
+
+<div class="p-5">
+<span class="bg-pink-100 text-oceanDeep text-xs px-3 py-1 rounded-full">Pantai & Laut</span>
+<h4 class="text-xl font-bold text-oceanDeep mt-3">Pantai sabang</h4>
+<p class="text-xs text-slate-500 mt-2">📍 Pesisir Aceh</p>
+<p class="text-sm text-slate-600 my-3">keindahan sabang memang tidak ada obat ,ayo healing ke sebang bareng keluarga.</p>
+<p class="text-sm font-bold text-pink-600">Rp 30.000 - Rp 50.000 / kendaraan</p>
+
+<button onclick="openDetail(this)"
+data-title="Pantai sabang"
+data-category="Pantai & Laut"
+data-location="Pesisir Aceh"
+data-ticket="Rp 30.000 - Rp 50.000 / kendaraan"
+data-desc="keindahan sabang memang tidak ada obat ,ayo healing ke sebang bareng keluarga."
+data-image="image/pantai 3.jpg"
+class="w-full mt-4 bg-oceanDeep hover:bg-pink-600 text-white py-2 rounded-lg">
+Detail & Tiket
+</button>
+</div>
+</article>
+
+<!-- PANTAI 4 -->
+<article class="wisata-card bg-white rounded-2xl overflow-hidden shadow-md" data-category="pantai">
+<img src="images/pantai 4.webp" alt="Pantai Aceh " class="w-full h-48 object-cover">
+
+<div class="p-5">
+<span class="bg-pink-100 text-oceanDeep text-xs px-3 py-1 rounded-full">Pantai & Laut</span>
+<h4 class="text-xl font-bold text-oceanDeep mt-3">Pantai puloe kueh</h4>
+<p class="text-xs text-slate-500 mt-2">📍 Pesisir Aceh</p>
+<p class="text-sm text-slate-600 my-3">Menikmati pesona bawah laut di Pantai Pulo Kueh di Aceh Jaya.</p>
+<p class="text-sm font-bold text-pink-600">Rp 15.000 - Rp 25.000 / kendaraan</p>
+
+<button onclick="openDetail(this)"
+data-title="Pantai puloe kueh"
+data-category="Pantai & Laut"
+data-location="Pesisir Aceh"
+data-ticket="Rp 30.000 - Rp 50.000 / kendaraan"
+data-desc="Menikmati pesona bawah laut di Pantai Pulo Kueh di Aceh Jaya."
+data-image="image/pantai 4.webp"
+class="w-full mt-4 bg-oceanDeep hover:bg-pink-600 text-white py-2 rounded-lg">
+Detail & Tiket
+</button>
+</div>
+</article>
+
+<!-- PANTAI 5 -->
+<article class="wisata-card bg-white rounded-2xl overflow-hidden shadow-md" data-category="pantai">
+<img src="images/pantai 5.png" alt="Pantai Aceh IIIII" class="w-full h-48 object-cover">
+
+<div class="p-5">
+<span class="bg-pink-100 text-oceanDeep text-xs px-3 py-1 rounded-full">Pantai & Laut</span>
+<h4 class="text-xl font-bold text-oceanDeep mt-3">Pantai pasie saka</h4>
+<p class="text-xs text-slate-500 mt-2">📍 Pesisir Aceh</p>
+<p class="text-sm text-slate-600 my-3">Banyak pohon kelapa dan batu karang, ada pondok-pondok untuk bersantai di tepi pantai..</p>
+<p class="text-sm font-bold text-pink-600">Rp 15.000 - Rp 20.000 / kendaraan</p>
+
+<button onclick="openDetail(this)"
+data-title="Pantai pasie saka"
+data-category="Pantai & Laut"
+data-location="Pesisir Aceh"
+data-ticket="Rp 30.000 - Rp 50.000 / kendaraan"
+data-desc="Banyak pohon kelapa dan batu karang, ada pondok-pondok untuk bersantai di tepi pantai."
+data-image="image/pantai 5.png"
+class="w-full mt-4 bg-oceanDeep hover:bg-pink-600 text-white py-2 rounded-lg">
+Detail & Tiket
+</button>
+</div>
+</article>
+
+<!-- PANTAI 6 -->
+<article class="wisata-card bg-white rounded-2xl overflow-hidden shadow-md" data-category="pantai">
+<img src="images/pantai 6.png" alt="Pantai Aceh IIIII" class="w-full h-48 object-cover">
+
+<div class="p-5">
+<span class="bg-pink-100 text-oceanDeep text-xs px-3 py-1 rounded-full">Pantai & Laut</span>
+<h4 class="text-xl font-bold text-oceanDeep mt-3">Pantai menye</h4>
+<p class="text-xs text-slate-500 mt-2">📍 Aceh tengah</p>
+<p class="text-sm text-slate-600 my-3">Ada dermaga untuk naik perahu keliling danau, ramai untuk wisata air.</p>
+<p class="text-sm font-bold text-pink-600">Rp 20.000 - Rp 25.000 / kendaraan</p>
+
+<button onclick="openDetail(this)"
+data-title="Pantai menye"
+data-category="Pantai & Laut"
+data-location="Pesisir Aceh"
+data-ticket="Rp 30.000 - Rp 50.000 / kendaraan"
+data-desc="Ada dermaga untuk naik perahu keliling danau, ramai untuk wisata air."
+data-image="image/pantai 6.png"
+class="w-full mt-4 bg-oceanDeep hover:bg-pink-600 text-white py-2 rounded-lg">
+Detail & Tiket
+</button>
+</div>
+</article>
+
+<!-- PANTAI 7 -->
+<article class="wisata-card bg-white rounded-2xl overflow-hidden shadow-md" data-category="pantai">
+<img src="images/pantai 7.png" alt="Pantai Aceh IIIII" class="w-full h-48 object-cover">
+
+<div class="p-5">
+<span class="bg-pink-100 text-oceanDeep text-xs px-3 py-1 rounded-full">Pantai & Laut</span>
+<h4 class="text-xl font-bold text-oceanDeep mt-3">Pantai dermaga dedalu</h4>
+<p class="text-xs text-slate-500 mt-2">📍 Pesisir Aceh</p>
+<p class="text-sm text-slate-600 my-3">Suasana pagi berkabut, udara dingin khas Takengon, perahu bersandar di dermaga kayu.</p>
+<p class="text-sm font-bold text-pink-600">Rp 20.000 - Rp 25.000 / kendaraan</p>
+
+<button onclick="openDetail(this)"
+data-title="Pantai dermaga dedalu"
+data-category="Pantai & Laut"
+data-location="Pesisir Aceh"
+data-ticket="Rp 30.000 - Rp 50.000 / kendaraan"
+data-desc="Suasana pagi berkabut, udara dingin khas Takengon, perahu bersandar di dermaga kayu."
+data-image="image/pantai 7.png"
+class="w-full mt-4 bg-oceanDeep hover:bg-pink-600 text-white py-2 rounded-lg">
+Detail & Tiket
+</button>
+</div>
+</article>
+
+<!-- PANTAI 8 -->
+<article class="wisata-card bg-white rounded-2xl overflow-hidden shadow-md" data-category="pantai">
+<img src="images/pantai 8.png" alt="Pantai Aceh IIIII" class="w-full h-48 object-cover">
+
+<div class="p-5">
+<span class="bg-pink-100 text-oceanDeep text-xs px-3 py-1 rounded-full">Pantai & Laut</span>
+<h4 class="text-xl font-bold text-oceanDeep mt-3">Pantai ombak besar samudra hindia</h4>
+<p class="text-xs text-slate-500 mt-2">📍 Pesisir Aceh</p>
+<p class="text-sm text-slate-600 my-3">Ombak menghantam batu karang, khas pesisir barat Aceh.</p>
+<p class="text-sm font-bold text-pink-600">Rp 20.000 - Rp 25.000 / kendaraan</p>
+
+<button onclick="openDetail(this)"
+data-title="Pantai ombak besar samudra hindia"
+data-category="Pantai & Laut"
+data-location="Pesisir Aceh"
+data-ticket="Rp 30.000 - Rp 50.000 / kendaraan"
+data-desc="Ombak menghantam batu karang, khas pesisir barat Aceh."
+data-image="image/pantai 8.png"
+class="w-full mt-4 bg-oceanDeep hover:bg-pink-600 text-white py-2 rounded-lg">
+Detail & Tiket
+</button>
+</div>
+</article>
+
+<!-- PANTAI 9 -->
+<article class="wisata-card bg-white rounded-2xl overflow-hidden shadow-md" data-category="pantai">
+<img src="images/pantai 9.png" alt="Pantai Aceh IIIII" class="w-full h-48 object-cover">
+
+<div class="p-5">
+<span class="bg-pink-100 text-oceanDeep text-xs px-3 py-1 rounded-full">Pantai & Laut</span>
+<h4 class="text-xl font-bold text-oceanDeep mt-3">sunset dari atas tebing</h4>
+<p class="text-xs text-slate-500 mt-2">📍 Pesisir Aceh</p>
+<p class="text-sm text-slate-600 my-3">Karena menghadap barat, Aceh Jaya bagus untuk melihat matahari terbenam langsung ke laut.</p>
+<p class="text-sm font-bold text-pink-600">Rp 20.000 - Rp 25.000 / kendaraan</p>
+
+<button onclick="openDetail(this)"
+data-title="sunset dari atas tebing"
+data-category="Pantai & Laut"
+data-location="Pesisir Aceh"
+data-ticket="Rp 10.000 - Rp 20.000 / kendaraan"
+data-desc="Karena menghadap barat, Aceh Jaya bagus untuk melihat matahari terbenam langsung ke laut."
+data-image="image/pantai 9.png"
+class="w-full mt-4 bg-oceanDeep hover:bg-pink-600 text-white py-2 rounded-lg">
+Detail & Tiket
+</button>
+</div>
+</article>
+
+<!-- PANTAI 10 -->
+<article class="wisata-card bg-white rounded-2xl overflow-hidden shadow-md" data-category="pantai">
+<img src="images/pantai 10.png" alt="Pantai Aceh " class="w-full h-48 object-cover">
+
+<div class="p-5">
+<span class="bg-pink-100 text-oceanDeep text-xs px-3 py-1 rounded-full">Pantai & Laut</span>
+<h4 class="text-xl font-bold text-oceanDeep mt-3">pantai pasir hitam</h4>
+<p class="text-xs text-slate-500 mt-2">📍 Pesisir Aceh</p>
+<p class="text-sm text-slate-600 my-3">Ciri khas pesisir Meulaboh, pasirnya gelap, garis pantainya panjang dan ombaknya berderet.</p>
+<p class="text-sm font-bold text-pink-600">Rp 20.000 - Rp 25.000 / kendaraan</p>
+
+<button onclick="openDetail(this)"
+data-title="pantai pasir hitam"
+data-category="Pantai & Laut"
+data-location="Pesisir Aceh"
+data-ticket="Rp 10.000 - Rp 20.000 / kendaraan"
+data-desc="Ciri khas pesisir Meulaboh, pasirnya gelap, garis pantainya panjang dan ombaknya berderet."
+data-image="image/pantai 10.png"
+class="w-full mt-4 bg-oceanDeep hover:bg-pink-600 text-white py-2 rounded-lg">
+Detail & Tiket
+</button>
+</div>
+</article>
+
+
+<!-- DANAU TOBA -->
+<article class="wisata-card bg-white rounded-2xl overflow-hidden shadow-md" data-category="alam">
+<img src="images/danau toba.jpg" alt="Danau Toba" class="w-full h-48 object-cover">
+
+<div class="p-5">
+<span class="bg-pink-100 text-oceanDeep text-xs px-3 py-1 rounded-full">Pegunungan & Alam</span>
+<h4 class="text-xl font-bold text-oceanDeep mt-3">Danau Toba</h4>
+<p class="text-xs text-slate-500 mt-2">📍 Sumatera Utara</p>
+<p class="text-sm text-slate-600 my-3">Danau vulkanik luas dengan panorama perbukitan dan Pulau Samosir.</p>
+<p class="text-sm font-bold text-pink-600">Rp 15.000 - Rp 30.000 / orang</p>
+
+<button onclick="openDetail(this)"
+data-title="Danau Toba"
+data-category="Pegunungan & Alam"
+data-location="Sumatera Utara"
+data-ticket="Rp 15.000 - Rp 30.000 / orang"
+data-desc="Danau vulkanik luas dengan panorama perbukitan dan Pulau Samosir di tengahnya."
+data-image="images/danau toba.jpg"
+class="w-full mt-4 bg-oceanDeep hover:bg-pink-600 text-white py-2 rounded-lg">
+Detail & Tiket
+</button>
+</div>
+</article>
+
+</div>
+</section>
+
+<!-- GALERI -->
+<section id="galeri" class="bg-pink-100/60 py-14">
+<div class="max-w-6xl mx-auto px-4">
+
+<div class="text-center mb-10">
+<h3 class="text-3xl font-bold text-oceanDeep">Galeri Foto Wisata Alam Aceh</h3>
+<p class="text-sm text-slate-600 mt-2">Potret keindahan alam, budaya, dan pesona bahari Aceh.</p>
+</div>
+
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+
+<img src="images/danau laut tawar.jpeg" alt="Danau Laut Tawar" class="galeri-img rounded-2xl h-48 w-full object-cover shadow-md">
+
+<img src="images/danau toba.jpg" alt="Danau Toba" class="galeri-img rounded-2xl h-48 w-full object-cover shadow-md">
+
+<img src="images/masjid-aceh-darussalam.png" alt="Masjid Baiturrahman" class="galeri-img rounded-2xl h-48 w-full object-cover shadow-md">
+
+<img src="images/ai terjun 7 tingkat.jpg" alt="Air Terjun" class="galeri-img rounded-2xl h-48 w-full object-cover shadow-md">
+
+<img src="images/pantai 1.avif" alt="Pantai Aceh" class="galeri-img rounded-2xl h-48 w-full object-cover shadow-md">
+
+<img src="images/pantai 2.avif" alt="Pantai Aceh" class="galeri-img rounded-2xl h-48 w-full object-cover shadow-md">
+
+<img src="images/pantai 3.jpg" alt="Pantai Aceh" class="galeri-img rounded-2xl h-48 w-full object-cover shadow-md">
+
+<img src="images/pantai 4.webp" alt="Pantai Aceh" class="galeri-img rounded-2xl h-48 w-full object-cover shadow-md">
+
+<img src="images/pantai 5.png" alt="Pantai Aceh" class="galeri-img rounded-2xl h-48 w-full object-cover shadow-md">
+
+<img src="images/pantai 6.png" alt="Pantai Aceh" class="galeri-img rounded-2xl h-48 w-full object-cover shadow-md">
+
+<img src="images/pantai 7.png" alt="Pantai Aceh" class="galeri-img rounded-2xl h-48 w-full object-cover shadow-md">
+
+<img src="images/pantai 8.png" alt="Pantai Aceh" class="galeri-img rounded-2xl h-48 w-full object-cover shadow-md">
+
+<img src="images/pantai 9.png" alt="Pantai Aceh" class="galeri-img rounded-2xl h-48 w-full object-cover shadow-md">
+
+<img src="images/pantai 10.png" alt="Pantai Aceh" class="galeri-img rounded-2xl h-48 w-full object-cover shadow-md">
+
+<img src="images/sejarah 2.png" alt="Pantai Aceh" class="galeri-img rounded-2xl h-48 w-full object-cover shadow-md">
+
+<img src="images/sejarah 3.png" alt="Pantai Aceh" class="galeri-img rounded-2xl h-48 w-full object-cover shadow-md">
+
+<img src="images/sejarah 4.png" alt="Pantai Aceh" class="galeri-img rounded-2xl h-48 w-full object-cover shadow-md">
+
+<img src="images/sejarah 5.png" alt="Pantai Aceh" class="galeri-img rounded-2xl h-48 w-full object-cover shadow-md">
+
+<img src="images/sejarah 6.png" alt="Pantai Aceh" class="galeri-img rounded-2xl h-48 w-full object-cover shadow-md">
+
+<img src="images/sejarah 7.png" alt="Pantai Aceh" class="galeri-img rounded-2xl h-48 w-full object-cover shadow-md">
+
+<img src="images/sejarah 8.png" alt="Pantai Aceh" class="galeri-img rounded-2xl h-48 w-full object-cover shadow-md">
+
+<img src="images/penggunungan kilo 6.jpg" alt="Pantai Aceh" class="galeri-img rounded-2xl h-48 w-full object-cover shadow-md">
+
+<img src="images/penggunungan 2.png" alt="Pantai Aceh" class="galeri-img rounded-2xl h-48 w-full object-cover shadow-md">
+
+<img src="images/penggunungan 3.png" alt="Pantai Aceh" class="galeri-img rounded-2xl h-48 w-full object-cover shadow-md">
+
+<img src="images/penggunungan 4.png" alt="Pantai Aceh" class="galeri-img rounded-2xl h-48 w-full object-cover shadow-md">
+
+<img src="images/penggunungan 5.png" alt="Pantai Aceh" class="galeri-img rounded-2xl h-48 w-full object-cover shadow-md">
+
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer id="kontak" class="bg-oceanDeep text-pink-100 py-12 mt-auto">
+<div class="max-w-6xl mx-auto px-4 grid md:grid-cols-3 gap-8 items-center">
+
+<div>
+<h4 class="text-xl font-bold text-amber-300">Pesona Aceh Tour</h4>
+<p class="text-sm mt-2">Aceh & Indonesia</p>
+<p class="text-sm">Layanan Informasi & Pemesanan Tiket</p>
+</div>
+
+<div>
+<h5 class="font-semibold text-amber-200 mb-2">Hubungi Kami</h5>
+<p class="text-sm">WhatsApp: +62 813-7689-5833</p>
+<p class="text-sm">Instagram: @coklat.manis0</p>
+</div>
+
+<div class="md:text-right">
+<a href="https://wa.me/6281376895833"
+target="_blank" rel="noopener noreferrer"
+class="inline-block bg-amber-500 text-slate-900 font-bold px-6 py-3 rounded-xl">
+💬 Pesan Tiket via WA
+</a>
+</div>
+
+</div>
+</footer>
+
+<!-- MODAL -->
+<div id="wisata-modal"
+class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+
+<div class="modal-content bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
+
+<div class="relative">
+<img id="modal-img" src="" alt="" class="w-full h-56 object-cover">
+
+<button onclick="closeModal()"
+class="absolute top-3 right-3 bg-slate-900/70 text-white w-9 h-9 rounded-full font-bold">
+✕
+</button>
+</div>
+
+<div class="p-6">
+
+<span id="modal-category"
+class="inline-block bg-pink-100 text-oceanDeep text-xs px-3 py-1 rounded-full mb-2"></span>
+
+<h3 id="modal-title" class="text-2xl font-bold text-oceanDeep"></h3>
+
+<p id="modal-location" class="text-xs text-oceanDeep mt-2"></p>
+
+<p id="modal-desc" class="text-slate-600 text-sm leading-relaxed mt-4"></p>
+
+<div class="bg-pink-50 p-4 rounded-xl mt-5">
+<p class="text-xs text-slate-500">Informasi Tiket Masuk</p>
+<p id="modal-ticket" class="font-bold text-pink-600 mt-1"></p>
+</div>
+
+<a id="modal-wa" href="#" target="_blank" rel="noopener noreferrer"
+class="block text-center bg-oceanDeep hover:bg-pink-600 text-white font-bold py-3 rounded-xl mt-5">
+Pesan Tiket via WhatsApp
+</a>
+
+</div>
+</div>
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+
+// FILTER KATEGORI
+function filterWisata(category, button) {
+
+  const cards = document.querySelectorAll('.wisata-card');
+  const buttons = document.querySelectorAll('.filter-btn');
+
+  buttons.forEach(btn => {
+    btn.classList.remove('bg-oceanDeep', 'text-white');
+    btn.classList.add('bg-white', 'text-oceanDeep');
+  });
+
+  button.classList.remove('bg-white', 'text-oceanDeep');
+  button.classList.add('bg-oceanDeep', 'text-white');
+
+  cards.forEach(card => {
+    if (category === 'all' || card.dataset.category === category) {
+      card.classList.remove('hidden');
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+
+}
+
+
+// BUKA MODAL
+function openDetail(button) {
+
+  const modal = document.getElementById('wisata-modal');
+
+  const title = button.dataset.title;
+
+  document.getElementById('modal-img').src = button.dataset.image;
+  document.getElementById('modal-img').alt = title;
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-category').textContent = button.dataset.category;
+  document.getElementById('modal-location').textContent = '📍 ' + button.dataset.location;
+  document.getElementById('modal-desc').textContent = button.dataset.desc;
+  document.getElementById('modal-ticket').textContent = button.dataset.ticket;
+
+  const pesan = encodeURIComponent(
+    "Assalamu'alaikum Pesona Aceh, saya ingin bertanya tentang tiket wisata " + title
+  );
+
+  document.getElementById('modal-wa').href =
+    'https://wa.me/6281376895833?text=' + pesan;
+
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+
+}
+
+
+// TUTUP MODAL
+function closeModal() {
+  const modal = document.getElementById('wisata-modal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+}
+
+
+// KLIK DI LUAR MODAL
+document.getElementById('wisata-modal').addEventListener('click', function(e) {
+  if (e.target === this) {
+    closeModal();
+  }
+});
+
+
+// TOMBOL ESCAPE
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    closeModal();
+  }
+});
+
+</script>
+
+</body>
+</html>
